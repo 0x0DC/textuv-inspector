@@ -1,6 +1,6 @@
 # Local preview verification
 
-**0.1.0-local · December 28, 2026**. The README badge describes a local run against this preview. It records a fixed result and does not query any external badge service. Check the [verification workflow](../.github/workflows/verify.yml) for the automated job definition.
+**0.1.0-local · December 28, 2026**. The [local badge](media/checks.svg) describes a local run against this preview. It records a fixed result and does not query any external badge service. Check the [verification workflow](../.github/workflows/verify.yml) for the automated job definition.
 
 | Check | Local result |
 | --- | --- |
