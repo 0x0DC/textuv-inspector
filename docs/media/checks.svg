@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297" height="25" role="img" aria-labelledby="label">
+  <title id="label">Local preview tests, 56 unit and 75 browser checks</title>
+  <rect width="297" height="25" fill="#252436" rx="6"/>
+  <path d="M92 0h199q6 0 6 6v13q0 6-6 6H92Z" fill="#5c34b3"/>
+  <g font-family="Verdana, DejaVu Sans, sans-serif" font-size="12" fill="white" text-anchor="middle">
+    <text x="46" y="17">Local tests</text><text x="194" y="17">56 unit · 75 browser checks</text>
+  </g>
+</svg>

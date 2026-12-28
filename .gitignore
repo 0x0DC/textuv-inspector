@@ -1,0 +1,17 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+*.local
+*.log
+artifacts/
+candidate/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+.vscode/
+.idea/

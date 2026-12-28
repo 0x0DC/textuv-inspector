@@ -1,0 +1,154 @@
+name: Prepare TextUV candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full lowercase commit SHA at the tip of main
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: TextUV candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Reject tags, other branches and mismatched revisions
+        env:
+          REQUESTED_SHA: ${{ inputs.revision }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" || ! "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ || "$REQUESTED_SHA" != "$GITHUB_SHA" ]]; then
+            echo 'Select main and supply its full lowercase SHA.' >&2
+            exit 1
+          fi
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/heads/main
+      - name: Reject a branch that moved before checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.11.1'
+          package-manager-cache: false
+      - name: Install locked development tools
+        run: npm ci --ignore-scripts --include=dev --include=optional --no-audit --no-fund
+      - name: Check Unicode data, type-check and build offline files
+        run: npm run build
+      - name: Verify dependencies, license files and distribution
+        run: npm run verify:distribution
+      - name: Run unit tests
+        run: npm test
+      - name: Prepare Playwright and check the runner's Chrome channel
+        run: |
+          google-chrome --version
+          ./node_modules/.bin/playwright install --with-deps firefox webkit
+      - name: Run browser tests on the production build
+        run: npm run test:e2e
+      - name: Package one build and compare both extracted copies
+        run: |
+          set -euo pipefail
+          mkdir candidate
+          version=$(node -p "require('./package.json').version")
+          if [[ ! "$version" =~ ^[0-9A-Za-z.+-]+$ ]]; then exit 1; fi
+          zip="candidate/TextUV-$version.zip"
+          pages="candidate/TextUV-pages-$version.tar.gz"
+          node scripts/package.mjs "$zip"
+          python3 - "$pages" <<'PY'
+          import gzip, pathlib, sys, tarfile
+          root = pathlib.Path('dist')
+          with gzip.GzipFile(sys.argv[1], 'wb', mtime=0) as compressed:
+              with tarfile.open(fileobj=compressed, mode='w|', format=tarfile.USTAR_FORMAT) as tar:
+                  for source in sorted(root.rglob('*')):
+                      if source.is_symlink():
+                          raise SystemExit('Unexpected symlink in Pages tree')
+                      if source.is_file():
+                          info = tarfile.TarInfo(source.relative_to(root).as_posix())
+                          info.size = source.stat().st_size
+                          with source.open('rb') as data:
+                              tar.addfile(info, data)
+          PY
+          preview="$RUNNER_TEMP/preview"
+          mkdir -p "$preview/textuv-inspector" "$preview/unpacked"
+          tar -xzf "$pages" -C "$preview/textuv-inspector"
+          unzip -q "$zip" -d "$preview/unpacked"
+          diff -r dist "$preview/textuv-inspector"
+          diff -r dist "$preview/unpacked/dist"
+          (
+            cd dist
+            find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > ../candidate/dist.sha256
+          )
+          {
+            echo "Commit $GITHUB_SHA"
+            echo "TextUV $version"
+            echo "Unicode $(node -p "require('./data/unicode.lock.json').version")"
+            echo "Node $(node --version)"
+            echo "npm $(npm --version)"
+            python3 --version
+            google-chrome --version
+            ./node_modules/.bin/playwright --version
+            echo "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          } > candidate/BUILD.txt
+          cd candidate
+          sha256sum TextUV-*.zip TextUV-pages-*.tar.gz dist.sha256 BUILD.txt > SHA256SUMS
+      - name: Reopen both extracted copies offline and verify the 28-byte TXT
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4318 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4318/textuv-inspector/ -o /dev/null
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { readFile } from 'node:fs/promises'
+          import { chromium } from 'playwright'
+          const fixture = 'tests/fixtures/d50.txt'
+          const expected = await readFile(fixture)
+          assert.equal(expected.length, 28)
+          const browser = await chromium.launch({ channel: 'chrome' })
+          try {
+            for (const path of ['textuv-inspector', 'unpacked/dist']) {
+              const url = 'http://127.0.0.1:4318/' + path + '/'
+              const context = await browser.newContext({ locale: 'en-US' })
+              let tab = await context.newPage()
+              await tab.goto(url)
+              await tab.locator('#offline[data-ready=true]').waitFor()
+              await tab.close()
+              await context.setOffline(true)
+              tab = await context.newPage()
+              await tab.goto(url)
+              await tab.locator('#file').setInputFiles(fixture)
+              await tab.locator('#uv').click()
+              await tab.locator('#projection').getByText('ZWSP', {exact:true}).first().click()
+              await tab.locator('#inspector').getByText('U+200B', {exact:true}).first().waitFor()
+              await tab.locator('#uv').click()
+              const pending = tab.waitForEvent('download')
+              await tab.locator('#download').click()
+              assert.deepEqual(await readFile(await (await pending).path()), expected)
+              await context.close()
+            }
+          } finally {
+            await browser.close()
+          }
+          JS
+          cd candidate
+          sha256sum -c SHA256SUMS
+          cat BUILD.txt SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the candidate for review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TextUV-${{ github.sha }}-${{ github.run_attempt }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

@@ -1,0 +1,71 @@
+#inspector {
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  font-size: .875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#inspector .ci-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 8px 17px;
+  border-bottom: 1px solid var(--line);
+}
+#inspector .ci-heading h2 { margin: 0; font-size: .9375rem; letter-spacing: -.015em }
+#inspector .ci-close { width: 36px; height: 36px; padding: 0; justify-content: center; display: inline-flex; align-items: center }
+#inspector .ci-content { padding: 16px }
+#inspector .ci-id { display: flex; gap: 12px; align-items: center }
+#inspector .ci-glyph {
+  display: grid;
+  place-items: center;
+  flex: 0 0 66px;
+  min-height: 58px;
+  background: color-mix(in srgb, currentColor 9%, var(--bg));
+  color: var(--accent);
+  font: 600 1.6rem/1.3 var(--mono);
+  border: 1px solid color-mix(in srgb, currentColor 32%, var(--line));
+  border-radius: 11px;
+  unicode-bidi: isolate;
+  overflow: hidden;
+}
+#inspector .ci-glyph[data-kind] { font-size: .875rem }
+#inspector .ci-glyph[data-kind="space"] { color: var(--space, var(--accent)) }
+#inspector .ci-glyph:is([data-kind="control"],[data-kind="bidi"]) { color: var(--control, var(--accent)) }
+#inspector .ci-name { min-width: 0 }
+#inspector .ci-name code { color: var(--accent); font: 650 1.15rem/1.35 var(--mono) }
+#inspector .ci-name strong { display: block; font-size: .795rem; letter-spacing: .03em; margin-top: 2px }
+#inspector .ci-name small, #inspector .ci-caption { font-size: .78rem; color: var(--muted) }
+#inspector p { margin: 10px 0 0 }
+#inspector .ci-context { color: var(--accent) }
+#inspector .ci-components { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px }
+#inspector .ci-components button { font: 550 .75rem/1.4 var(--mono); min-height: 36px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px }
+#inspector .ci-components button[aria-current] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#inspector .ci-data {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 14px 0 0;
+  gap: 6px;
+  font-size: .805rem;
+}
+#inspector dt { color: var(--muted) }
+#inspector dd { font-family: var(--mono); text-align: right; margin: 0 }
+#inspector .ci-details { border-top: 1px solid var(--line); margin-top: 13px }
+#inspector summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 12px 0 3px }
+#inspector .ci-details .ci-data { border: 0; padding: 0; margin-top: 9px }

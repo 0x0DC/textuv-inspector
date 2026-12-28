@@ -1,0 +1,152 @@
+#results:not(:empty), #rules:not(:empty) {
+  margin-block: 20px;
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#results .verdicts, #results .differences, #rules .edit-grid, #rules .clean-fields {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+#results .verdict, #results .difference, #rules:not(:empty) {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 18px;
+  background: var(--card);
+  min-width: 0;
+}
+#results .verdict {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 500;
+}
+#results .verdict strong {font-size: 1.22rem; letter-spacing: -.025em}
+#results .match, #results .result-head b {color: var(--accent)}
+#results :is(small, .result-meta), #rules :is(small, .result-meta) {
+  margin-block: 6px 0;
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 400;
+}
+#results h2 {margin: 22px 0 12px}
+#results .result-head, #rules :is(.result-head, .clean-actions, .edit-tools) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+#results .result-head button {margin-left: auto}
+#results .excerpt {
+  display: inline-flex;
+  min-width: 0;
+  gap: 4px;
+  align-items: center;
+  font: .9rem/1.5 var(--mono, monospace);
+}
+#results .neighbors {
+  color: var(--muted);
+  max-height: 5rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+#results .glyph {
+  font: 600 1.15rem/1.35 var(--mono, monospace);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 7px 12px;
+  max-height: 5rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+#results .cp {margin: .9rem 0 0; font-weight: 600}
+#results .sequence {
+  margin: 4px 0;
+  max-height: 5rem;
+  overflow: auto;
+  color: var(--muted);
+  font: .83rem/1.5 var(--mono, monospace);
+  white-space: pre-wrap;
+}
+#rules .result-head {justify-content: space-between; margin-block-end: 14px}
+#rules .result-head h2 {margin: 0}
+#rules select {
+  max-width: 100%;
+  min-height: 38px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 9px;
+  padding: 6px 11px;
+  font: inherit;
+}
+#rules select:disabled {opacity: .6}
+#rules label {cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px}
+#rules input[type=checkbox] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+#rules .clean-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 6px 14px;
+}
+#rules .clean-field {padding-bottom: 4px}
+#rules .clean-field select {margin-left: 26px; max-width: calc(100% - 26px)}
+#rules .clean-actions {margin-top: 16px}
+#rules .clean-status {margin: 0; flex: 1 1 18rem; font-variant-numeric: tabular-nums}
+#rules .edit-tools {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 10px;
+  margin-top: 18px;
+}
+#rules .edit-tools strong {margin-right: auto}
+#rules .edit-grid {gap: 8px}
+#rules .edit-grid label {
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  font-size: .85rem;
+}
+#rules .edit-grid label:hover {background: var(--bg)}
+#rules .edit-grid small {font-size: .73rem; margin: 0}
+#rules .edit-grid .conflict {border-color: var(--accent); border-style: dashed}
+#rules .edit-context {
+  grid-column: 2 / -1;
+  white-space: pre-wrap;
+  font: .8rem/1.55 var(--mono, monospace);
+  max-height: 5em;
+  overflow: auto;
+}
+#rules .edit-context mark {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  padding: 1px 3px;
+  border-radius: 4px;
+}
+#rules .clean-output {margin-top: 12px}
+#rules summary {padding-block: 10px; cursor: pointer; font-weight: 600}
+#rules pre {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 10px;
+  font: .9rem/1.6 var(--mono, monospace);
+  white-space: pre-wrap;
+  max-height: 15rem;
+  overflow: auto;
+  margin: 0;
+}
+@media (max-width: 540px) {
+  #rules:not(:empty), #results .verdict, #results .difference {padding: 14px}
+  #rules .clean-field {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between}
+  #rules .clean-field select {margin: 0; max-width: 100%}
+  #rules .clean-fields {grid-template-columns: minmax(0, 1fr)}
+}

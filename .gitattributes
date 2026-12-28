@@ -1,0 +1,11 @@
+* text=auto eol=lf
+tests/fixtures/*.txt -text
+tests/fixtures/d50.txt binary
+data/** -text
+*.gif binary
+*.png binary
+# Unicode fixtures are upstream data. Keep their exact bytes and whitespace.
+data/**/*.txt -diff -whitespace linguist-vendored
+src/core/unicode-names.ts linguist-generated
+src/core/unicode-properties.ts linguist-generated
+src/core/unicode-sequences.ts linguist-generated

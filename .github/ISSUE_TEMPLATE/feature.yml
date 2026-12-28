@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement with a concrete use case and a way to test it.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check ROADMAP.md and existing issues first. Use artificial examples and omit personal information.
+        Follow SECURITY.md for suspected vulnerabilities.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task, what currently happens and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain what the user would see and which actions would change the working document.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How could we verify the improvement?
+      description: Give a small made-up example and a specific expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and tradeoffs
+      description: Mention any effects on accessibility, offline use, privacy, performance or text integrity.
