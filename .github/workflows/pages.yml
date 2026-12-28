@@ -1,0 +1,89 @@
+name: Publish TextUV Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full lowercase commit SHA at the tip of main
+        type: string
+        required: true
+      run_id:
+        description: Numeric run ID of the reviewed Prepare TextUV candidate
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: textuv-pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the candidate and stage static files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Confirm the source and download the successful attempt
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ inputs.revision }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main && "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$GITHUB_SHA" == "$REVISION" && "$RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          [[ "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" == "$REVISION" ]]
+          attempt=$(gh api "$repo/actions/runs/$RUN_ID" | jq -er '
+            select(.path == ".github/workflows/candidate.yml" and
+                   .head_repository.full_name == env.GITHUB_REPOSITORY and
+                   .head_branch == "main" and .head_sha == env.REVISION and
+                   .event == "workflow_dispatch" and .status == "completed" and
+                   .conclusion == "success") | .run_attempt')
+          [[ "$attempt" =~ ^[1-9][0-9]*$ ]]
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "TextUV-$REVISION-$attempt" --dir candidate
+          grep -Fx "Commit $REVISION" candidate/BUILD.txt
+          grep -Fx "Run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$attempt" candidate/BUILD.txt
+      - name: Check both archives and the complete Pages file list
+        shell: bash
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          sha256sum TextUV-*.zip TextUV-pages-*.tar.gz dist.sha256 BUILD.txt | diff -u SHA256SUMS -
+          mkdir pages
+          tar -xzf TextUV-pages-*.tar.gz -C pages
+          cd pages
+          test -s index.html
+          test -s sw.js
+          test -z "$(find . ! -type d ! -type f -print -quit)"
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | diff -u ../dist.sha256 -
+      - name: Stage verified files
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: candidate/pages
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Ensure main still points to this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Deploy reviewed candidate
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

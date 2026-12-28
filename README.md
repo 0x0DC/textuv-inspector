@@ -6,9 +6,11 @@
 
 [Watch UV Mode](docs/media/textuv.gif) · [User guide](docs/user-guide.md) · [Build and test](docs/development.md) · [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md)
 
-[![Local preview tests, 56 unit and 75 browser checks](docs/media/checks.svg)](docs/verification.md)
+[**Open TextUV**](https://0x0dc.github.io/textuv-inspector/) · [Offline ZIP and checksums](https://github.com/0x0DC/textuv-inspector/releases/tag/v0.1.0-preview.1)
 
-**Local preview** · [Unicode 18.0.0](data/unicode.lock.json) · [MIT code](LICENSE) · [Unicode License v3](data/LICENSE-UNICODE.txt)
+[![Verify TextUV](https://github.com/0x0DC/textuv-inspector/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0x0DC/textuv-inspector/actions/workflows/verify.yml)
+
+**Public preview 0.1.0-preview.1** · [Unicode 18.0.0](data/unicode.lock.json) · [MIT code](LICENSE) · [Unicode License v3](data/LICENSE-UNICODE.txt)
 
 ## Run TextUV
 
@@ -58,6 +60,6 @@ Run `npm test` for the engine suite. The [development guide](docs/development.md
 
 [Document model](docs/document.md) · [Compare and clean](docs/transforms.md) · [Unicode data](docs/unicode.md) · [Offline cache](docs/offline.md) · [Packaging](docs/package.md) · [Changelog](CHANGELOG.md)
 
-[Verification record](docs/verification.md) · [GitHub preparation](docs/github.md) · [Workflow definitions](.github/workflows) · [Dependency inventory](docs/dependencies.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Verification record](docs/verification.md) · [GitHub workflows](docs/github.md) · [Workflow definitions](.github/workflows) · [Dependency inventory](docs/dependencies.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 TextUV code is distributed under the [MIT license](LICENSE). The Unicode Character Database, test corpora and emoji data come from Unicode, Inc. under the [Unicode License v3](data/LICENSE-UNICODE.txt). The [source manifest](data/unicode.lock.json) records the source URLs and checksums.

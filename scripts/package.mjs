@@ -1,9 +1,11 @@
 import { spawnSync } from 'node:child_process'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
 
 if (process.argv.length > 3) throw new Error('Usage: node scripts/package.mjs [output.zip]')
 const destination = resolve(process.argv[2] ?? 'artifacts/TextUV-local.zip')
 
+const zipName = /^TextUV-[a-zA-Z0-9.+-]+\.zip$/.test(basename(destination))
+  ? basename(destination) : 'TextUV-local.zip'
 const guide = `TextUV · Prova locale / Local test
 
 Italiano
@@ -11,7 +13,7 @@ Italiano
 1. Estrai l’archivio in una cartella nuova. Dal terminale nella cartella
    dello ZIP puoi usare questi comandi, adattando il nome del file.
 
-   unzip TextUV-local.zip -d TextUV-local
+   unzip ${zipName} -d TextUV-local
    cd TextUV-local/dist
    python3 -m http.server 8000 --bind 127.0.0.1
 
@@ -29,7 +31,7 @@ English
 1. Extract the archive into a new directory. From a terminal in the folder
    containing the ZIP, adjust the filename if necessary and run
 
-   unzip TextUV-local.zip -d TextUV-local
+   unzip ${zipName} -d TextUV-local
    cd TextUV-local/dist
    python3 -m http.server 8000 --bind 127.0.0.1
 

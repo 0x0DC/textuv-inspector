@@ -1,6 +1,6 @@
 # GitHub verification and candidate review
 
-The two workflows only request read access to repository contents. Checkouts discard credentials and Node package caching is disabled. Neither workflow pushes commits, creates a release, starts a Pages deployment or needs a repository secret. Running them on GitHub will send build logs to Actions. A successful manual run also stores a downloadable review bundle. Use synthetic input throughout.
+The verification and candidate workflows only request read access to repository contents. Checkouts discard credentials and Node package caching is disabled. Neither workflow pushes commits, creates a release, starts a Pages deployment or needs a repository secret. Running them on GitHub will send build logs to Actions. A successful manual run also stores a downloadable review bundle. Use synthetic input throughout.
 
 ## Repository setup
 
@@ -45,14 +45,20 @@ diff -r pages extracted/dist
 
 On macOS use `shasum -a 256 -c` in place of `sha256sum -c`. Keep the run URL, exact commit and digests together. A rebuild or changed revision requires a new review. Browser automation covers only part of release readiness. Check physical devices, assistive technology, performance, privacy, offline recovery and the actual hosting configuration before authorizing a release.
 
-The bundle is for review. A subsequent, separately authorized publication process must follow the [Pages artifact requirements](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and reverify the live app and downloadable archive.
+## Publish a reviewed preview
+
+A push or pull request never deploys the app. After manual review, run [Publish TextUV Pages](../.github/workflows/pages.yml) on `main` with the full commit SHA in `revision` and the numeric candidate run ID in `run_id`. The first job checks the run, successful attempt, branch, revision, archive hashes and static file list before staging the files. Only the deployment job receives Pages write and OIDC permissions. It checks the branch tip again and deploys to the `github-pages` environment without rebuilding.
+
+Create a GitHub pre-release at the same commit with the verified ZIP, Pages archive, SHA256SUMS, build record and file manifest. Download the assets again and compare both the published site and extracted ZIP against `dist.sha256`. Test offline reopening with synthetic input. Keep outstanding device and accessibility checks visible in the release notes.
 
 ## Action revisions
 
-The workflows use [full commit pins](https://docs.github.com/en/actions/reference/security/secure-use). For each update, compare the upstream release tag with the exact commit, inspect the changes and permissions, then update the corresponding pin and version comment in both workflows where used.
+The workflows use [full commit pins](https://docs.github.com/en/actions/reference/security/secure-use). For each update, compare the upstream release tag with the exact commit, inspect the changes and permissions, then update the corresponding pin and version comment in every workflow where used.
 
 | Upstream release | Pinned commit |
 | --- | --- |
 | [actions/checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) | [`3d3c42e5aac5ba805825da76410c181273ba90b1`](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) |
 | [actions/setup-node v7.2.0](https://github.com/actions/setup-node/releases/tag/v7.2.0) | [`8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce`](https://github.com/actions/setup-node/commit/8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce) |
 | [actions/upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2) | [`cf430e030ddbb5b0abf93d22962f4752f3646cd9`](https://github.com/actions/upload-artifact/commit/cf430e030ddbb5b0abf93d22962f4752f3646cd9) |
+| [actions/upload-pages-artifact v5.0.1](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1) | [`184611a949513b20f61dfa428290541c8711cfdf`](https://github.com/actions/upload-pages-artifact/commit/184611a949513b20f61dfa428290541c8711cfdf) |
+| [actions/deploy-pages v5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) | [`368f82528645a54fb793d4d04e342629a3f51346`](https://github.com/actions/deploy-pages/commit/368f82528645a54fb793d4d04e342629a3f51346) |

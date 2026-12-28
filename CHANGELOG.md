@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-preview.1 · 2026-12-29
 
-The first local preview includes the following features.
+The first public preview is available on GitHub Pages and as an offline ZIP. The [roadmap](ROADMAP.md) lists the checks still needed before stable release.
 
 - Analyze UTF-8 TXT files and pasted text with local Unicode 18.0.0 names, properties and selected sequence lists.
 - Inspect hidden characters, special spaces, controls and bidirectional markers in read-only UV Mode. Explore individual components of combined graphemes.
