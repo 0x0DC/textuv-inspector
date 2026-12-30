@@ -2,15 +2,29 @@
 
 # TextUV Inspector
 
+TextUV is the violet text inspector in [**UV Suite by Orbita DC**](https://orbitadc.it/progetti/uv-suite/), a family of free, independent, open-source tools.
+
 **Reveal the invisible.** Find out why two strings look the same but compare differently. TextUV shows the exact Unicode characters, explains how they fit together and lets you preview each change before applying it.
 
 [Watch UV Mode](docs/media/textuv.gif) · [User guide](docs/user-guide.md) · [Build and test](docs/development.md) · [Privacy](PRIVACY.md) · [Roadmap](ROADMAP.md)
 
-[**Open TextUV**](https://0x0dc.github.io/textuv-inspector/) · [Offline ZIP and checksums](https://github.com/0x0DC/textuv-inspector/releases/tag/v0.1.0-preview.1)
+[**Open TextUV**](https://0x0dc.github.io/textuv-inspector/) · [About TextUV (Italian)](https://orbitadc.it/progetti/textuv/) · [Offline ZIP and checksums](https://github.com/0x0DC/textuv-inspector/releases/tag/v0.1.0-preview.2)
 
 [![Verify TextUV](https://github.com/0x0DC/textuv-inspector/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/0x0DC/textuv-inspector/actions/workflows/verify.yml)
 
-**Public preview 0.1.0-preview.1** · [Unicode 18.0.0](data/unicode.lock.json) · [MIT code](LICENSE) · [Unicode License v3](data/LICENSE-UNICODE.txt)
+**Public preview 0.1.0-preview.2** · [Unicode 18.0.0](data/unicode.lock.json) · [MIT code](LICENSE) · [Unicode License v3](data/LICENSE-UNICODE.txt)
+
+## UV Suite by Orbita DC
+
+Select **TextUV / UV Suite** in the header to explore the family, even offline. The directory is built into TextUV. Choose a tool to open it online in a separate tab. Your document stays in TextUV.
+
+| Tool | Purpose | Source |
+| --- | --- | --- |
+| [TextUV](https://0x0dc.github.io/textuv-inspector/) | Find hidden characters in text | [GitHub](https://github.com/0x0DC/textuv-inspector) |
+| [TabUV](https://0x0dc.github.io/tabuv/) | Explore what a web page can see with Iride, the eye that guides you | [GitHub](https://github.com/0x0DC/tabuv) |
+| [LinkUV](https://0x0dc.github.io/linkuv/) | Inspect web addresses and choose campaign fields to remove | [GitHub](https://github.com/0x0DC/linkuv) |
+| [FileUV](https://0x0dc.github.io/fileuv/) | Compare a file’s extension, declared type and first bytes | [GitHub](https://github.com/0x0DC/fileuv) |
+| [PhotoUV](https://0x0dc.github.io/photouv/) | Inspect and compare JPEG metadata | [GitHub](https://github.com/0x0DC/photouv) |
 
 ## Run TextUV
 

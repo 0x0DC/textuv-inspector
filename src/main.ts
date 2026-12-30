@@ -6,6 +6,7 @@ import {icon} from './web/icons'
 import {frame,type Mode} from './web/frame'
 import {prefs,configure,t,count,ending} from './web/language'
 import {modal,toast,settings,help,privacy,type Action} from './web/dialogs'
+import {showSuite} from './web/suite'
 import {run,stop,maxUnits,maxBytes} from './web/process'
 import {showUV} from './web/uv'
 import {initOffline} from './web/offline'
@@ -461,6 +462,7 @@ function mount(){
     }
   }
   for(const lang of ['it','en'] as const)el('#'+lang).onclick=()=>{prefs.language=lang;mount()}
+  el('#suite').onclick=showSuite
   el('#privacy').onclick=()=>privacy(offline,()=>initOffline(ready))
   el('#settings').onclick=settings
   el('#help').onclick=help

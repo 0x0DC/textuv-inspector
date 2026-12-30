@@ -13,7 +13,7 @@ The verification and candidate workflows only request read access to repository 
 
 Both jobs install locked npm packages using `npm ci --ignore-scripts --include=dev --include=optional`. The build verifies the pinned Unicode inputs, checks TypeScript, bundles the app and creates the offline worker. The distribution review checks source files, dependency metadata, licenses and output inventory. The jobs then run Vitest and Playwright against the production files.
 
-The [Ubuntu 24.04 runner image](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) supplies Google Chrome for Playwright's `chrome` channel. The locked Playwright CLI installs its Firefox and WebKit builds and their Linux dependencies using [Playwright's CI installer](https://playwright.dev/docs/ci). Chrome and the runner image can change. Record their versions when investigating differences.
+The [Ubuntu 24.04 runner image](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) supplies Google Chrome for Playwright's `chrome` channel. The locked Playwright CLI installs its Firefox and WebKit builds and their Linux dependencies using [Playwright's CI installer](https://playwright.dev/docs/ci). The Linux dependency and browser download steps have separate four-minute limits. Browser downloads use a 20-second socket timeout and the locked Playwright CLI’s built-in retries. If either step fails, inspect its log before rerunning the job. Chrome and the runner image can change. Record their versions when investigating differences.
 
 ## Prepare a review bundle
 

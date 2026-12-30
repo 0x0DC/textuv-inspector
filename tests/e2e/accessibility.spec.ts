@@ -42,6 +42,11 @@ for (const mobile of [false, true]) {
     await expect(page.locator('html')).toHaveAttribute('lang', mobile ? 'en' : 'it')
     await expect(page.locator('#editor')).toBeVisible()
     await checkView(page, 'Empty editor', mobile)
+    await page.locator('#suite').press('Enter')
+    await expect(page.getByRole('dialog', {name:'UV Suite by Orbita DC'})).toBeVisible()
+    await checkView(page, 'UV Suite directory', mobile)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#suite')).toBeFocused()
 
     await page.locator('#editor').fill(sample)
     await expect(page.locator('#filter-hidden b')).toHaveText('2')
