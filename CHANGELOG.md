@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 0.1.0-preview.2
+
+- Open the UV Suite by Orbita DC directory from the TextUV header in English or Italian. The directory works offline and keeps the editor state intact.
+
 ## 0.1.0-preview.1 · 2026-12-29
 
 The first public preview is available on GitHub Pages and as an offline ZIP. The [roadmap](ROADMAP.md) lists the checks still needed before stable release.

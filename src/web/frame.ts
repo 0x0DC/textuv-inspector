@@ -40,7 +40,10 @@ function panel(b:boolean){
 }
 export function frame(){
   return `<header><div class="head inner">
-    <div class="brand"><img src="./mark.svg" width="35" height="35" alt=""><span>Text<b>UV</b></span></div>
+    <button class="brand" id="suite" type="button" aria-haspopup="dialog" title="UV Suite by Orbita DC">
+      <img src="./mark.svg" width="36" height="36" alt="">
+      <span>Text<b>UV</b><small>UV Suite ${icon('down',12)}</small></span>
+    </button>
     <nav aria-label="${t('Strumenti','Tools')}">
       ${btn('analyze','scan',t('Analizza','Analyze'),true)}
       ${btn('compare','compare',t('Confronta','Compare'),true)}

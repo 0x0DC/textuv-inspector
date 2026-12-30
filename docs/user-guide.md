@@ -4,6 +4,10 @@
 
 TextUV opens with an empty editor. Try **Examples** to learn the controls without using a private document. Save your work with **Download TXT** before closing the tab.
 
+## Explore UV Suite
+
+Select the **TextUV** logo above **UV Suite** in the header, or focus it and press Enter. The directory identifies the current tool and lists the other four tools. It works offline and keeps your text in the editor. Press Escape or use the Close button to return. This directory was added after the first public preview.
+
 ## Run an extracted ZIP
 
 Extract the complete TextUV ZIP first. Open a terminal in the extracted directory that contains `dist`. With Python 3 installed, run these commands.
