@@ -26,7 +26,16 @@ test('UV Suite · offline directory, languages and editor state', async ({page, 
     await expect(dialog.locator('h3')).toHaveText(lang === 'it' ? 'Altri strumenti' : 'Other tools')
     await expect(dialog.locator('li strong')).toHaveText(['TabUV','LinkUV','FileUV','PhotoUV'])
     await expect(dialog.locator('.TabUV')).toContainText('Iride')
-    await expect(dialog.locator('a')).toHaveCount(0)
+    const links = dialog.getByRole('link')
+    await expect(links).toHaveCount(4)
+    for (const [index, path] of ['tabuv','linkuv','fileuv','photouv'].entries()) {
+      const link = links.nth(index)
+      await expect(link).toHaveAttribute('href', 'https://0x0dc.github.io/' + path + '/')
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+      await expect(link).toHaveAttribute('referrerpolicy', 'no-referrer')
+      await expect(link).toHaveAttribute('target', '_blank')
+      await expect(link).toHaveAccessibleName(lang === 'it' ? /nuova scheda/ : /new tab/)
+    }
     const close = dialog.getByRole('button', {name: lang === 'it' ? 'Chiudi' : 'Close'})
     await expect(close).toBeInViewport({ratio: 1})
     await close.click()

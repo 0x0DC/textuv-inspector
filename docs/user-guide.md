@@ -6,7 +6,7 @@ TextUV opens with an empty editor. Try **Examples** to learn the controls withou
 
 ## Explore UV Suite
 
-Select the **TextUV** logo above **UV Suite** in the header, or focus it and press Enter. The directory identifies the current tool and lists the other four tools. It works offline and keeps your text in the editor. Press Escape or use the Close button to return. This directory was added after the first public preview.
+Select the **TextUV** logo above **UV Suite** in the header, or focus it and press Enter. The directory identifies the current tool and lists the other four tools. It works offline and keeps your text in the editor. Press Escape or use the Close button to return. To try another tool, select its name. The link opens a separate tab and needs a network connection. Your text stays in TextUV.
 
 ## Run an extracted ZIP
 

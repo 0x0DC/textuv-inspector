@@ -17,6 +17,8 @@ TextUV processes typed and pasted characters and imported UTF-8 bytes in the bro
 
 Opening or updating a hosted copy requests the page and its assets. The host can observe technical request information such as an IP address, requested asset path, browser headers and time. The app keeps editor content, file names and character values out of request URLs. The production page restricts outbound connections and uses same-origin scripts and workers. A service worker can fetch the known application files for installation or repair.
 
+The UV Suite directory uses the descriptions bundled with TextUV. Selecting another tool opens its GitHub Pages address in a separate tab. The links omit the referrer and contain no editor data. The hosting provider can see the usual request information for that visit.
+
 To run without an external host, serve the extracted ZIP on loopback using the [local instructions](docs/user-guide.md#run-an-extracted-zip). To use cached files, first verify **Ready offline** through **Local only**. Restoring a page from browser history can behave differently from a fresh tab.
 
 ## Limits of local processing

@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased · 0.1.0-preview.2
+## 0.1.0-preview.2 · 2026-12-30
 
 - Open the UV Suite by Orbita DC directory from the TextUV header in English or Italian. The directory works offline and keeps the editor state intact.
+- Choose another tool to open its public app in a separate tab. The links use fixed addresses and omit the referrer.
 
 ## 0.1.0-preview.1 · 2026-12-29
 
